@@ -446,7 +446,7 @@ prepare_gh_pages() {
   _cd_tmpdir
   logfile=$(pwd)/sphinx.log
   echo -n "Cloning pyskool repository: "
-  git clone -q https://github.com/skoolkid/pyskool
+  git clone -q git@github.com:skoolkid/pyskool.git
   echo "OK"
   cd pyskool
   sed -i 's/^\(SPHINXOPTS.*=\)$/\1 -D html_theme=sphinxdoc/' sphinx/Makefile
@@ -481,7 +481,7 @@ build_sdist() {
   tar xf $TARBALL
   cd pyskool-$VERSION
   _exec "Building source package" "python3 -m build --sdist" $logfile
-  _exec "Uploading source package" "twine upload dist/pyskool-$VERSION.tar.gz" $logfile
+  _exec "Uploading source package" "twine upload -r pyskool dist/pyskool-$VERSION.tar.gz" $logfile
 }
 
 ###############################################################################
